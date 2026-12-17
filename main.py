@@ -10,6 +10,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guard: the bounty only judges UTF-8 text of 1 to 200 characters.
+    assert 1 <= len(ENTRY) <= 200, len(ENTRY)
     text = ENTRY + "\n"
     try:
         os.makedirs("/output", exist_ok=True)
